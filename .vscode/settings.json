@@ -1,0 +1,8 @@
+{
+  "python.defaultInterpreterPath": "/home/geonhee/miniconda3/envs/arxiv-rag-agent/bin/python",
+  "python.analysis.extraPaths": ["${workspaceFolder}"],
+  "python.terminal.activateEnvironment": true,
+  "cursorpyright.analysis.extraPaths": [
+    "${workspaceFolder}"
+  ]
+}

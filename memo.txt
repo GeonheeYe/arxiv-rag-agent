@@ -1,0 +1,41 @@
+curl -sS http://127.0.0.1:8000/health
+
+curl -sS -X POST http://127.0.0.1:8000/ingest \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://arxiv.org/pdf/2310.11511"}'
+
+curl -sS -X POST http://127.0.0.1:8000/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"이 논문의 핵심 contribution은?"}'
+
+curl -sS -X POST http://127.0.0.1:8000/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"요약해줘","arxiv_id":"1706.03762"}'
+
+# --- 새 기능 확인용 (응답에 retrieved_chunks 있음: retrieve에서 가져온 청크 개수) ---
+
+# 1) ingest 한 논문과 같은 arxiv_id로 질의 → retrieved_chunks >= 1 기대
+curl -sS -X POST http://127.0.0.1:8000/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"요약해줘","arxiv_id":"2310.11511"}'
+
+# 2) 인덱스에 없는 논문 ID로 질의 → documents 비어짐 → no_context 경로
+#    HTTP 200, answer에 "인덱스에서 관련 논문 청크를 찾지 못했습니다" 포함, retrieved_chunks: 0
+curl -sS -X POST http://127.0.0.1:8000/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"요약해줘","arxiv_id":"9999.99999"}'
+
+# 3) chroma_db 비었거나 / ingest 안 한 상태에서 질의 → retrieved_chunks: 0 (전역 검색도 0건)
+curl -sS -X POST http://127.0.0.1:8000/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"테스트 질문"}'
+
+# 4) 잘못된 arxiv_id 형식 → 400
+curl -sS -i -X POST http://127.0.0.1:8000/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"q","arxiv_id":"not-valid-id"}'
+
+# 5) 논문 청크 삭제 (metadata.arxiv_id 일치분만)
+curl -sS -X POST http://127.0.0.1:8000/ingest/delete-by-arxiv \
+  -H 'Content-Type: application/json' \
+  -d '{"arxiv_id":"2310.11511"}'

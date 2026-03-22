@@ -1,0 +1,51 @@
+# 환경·비밀 (절대 커밋 금지)
+.env
+.env.*
+!.env.example
+*.pem
+rootkey.csv
+*credentials*.csv
+
+# 로컬 벡터 DB (커밋 금지 — 용량·환경 의존)
+chroma_db/
+
+# 로그·임시
+*.log
+tmp/
+.tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# 가상환경
+.venv/
+venv/
+env/
+
+# 테스트·도구 캐시
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS·에디터 잡파일
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE (팀에서 공유할 설정만 커밋하려면 아래 줄을 제거하거나 일부만 사용)
+.idea/
+.cursor/
+
+# Jupyter
+.ipynb_checkpoints/
